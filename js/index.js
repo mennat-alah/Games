@@ -1,1 +1,125 @@
-console.log("hello");
+let games = [
+  {
+    Image: "images/latest-games-1.png",
+    badgeOneIcon: `<i class="fa-solid fa-gamepad"></i>`,
+    badgeOneDesc: "Adventure",
+    badgeTwoIcon: `<i class="fa-solid fa-users"></i>`,
+    badgeTwoDesc: "Multiplayers",
+    name: "Alien Companions",
+  },
+  {
+    Image: "images/latest-games-2.png",
+    badgeOneIcon: `<i class="fa-solid fa-flag-checkered"></i>`,
+    badgeOneDesc: "RACING",
+    badgeTwoIcon: `<i class="fa-solid fa-bolt"></i>`,
+    badgeTwoDesc: "SCI-FI",
+    name: "Cyber Run 2099",
+  },
+  {
+    Image: "images/latest-games-3.png",
+    badgeOneIcon: `<i class="fa-solid fa-skull"></i>`,
+    badgeOneDesc: "ACTION",
+    badgeTwoIcon: `<i class="fa-solid fa-microchip"></i>`,
+    badgeTwoDesc: "GEFORCE",
+    name: "The Legend of Zelda: Tears of the Kingdom",
+  },
+  {
+    Image: "images/latest-games-4.png",
+    badgeOneIcon: `<i class="fa-solid fa-shield"></i>`,
+    badgeOneDesc: "RPG",
+    badgeTwoIcon: `<i class="fa-solid fa-wand-magic-sparkles"></i>`,
+    badgeTwoDesc: "FANTASY",
+    name: "Aetheria Chronicles",
+  },
+  {
+    Image: "images/latest-games-5.png",
+    badgeOneIcon: `<i class="fa-solid fa-crosshairs"></i>`,
+    badgeOneDesc: "SHOOTER",
+    badgeTwoIcon: `<i class="fa-solid fa-user-group"></i>`,
+    badgeTwoDesc: "CO-OP",
+    name: "Warfront Protocol",
+  },
+  {
+    Image: "images/latest-games-6.png",
+    badgeOneIcon: `<i class="fa-solid fa-futbol"></i>`,
+    badgeOneDesc: "FOOTBALL",
+    badgeTwoIcon: `<i class="fa-solid fa-wand-magic-sparkles"></i>`,
+    badgeTwoDesc: "FANTASY",
+    name: "Shot Striker",
+  },
+  {
+    Image: "images/latest-games-7.png",
+    badgeOneIcon: `<i class="fa-solid fa-trophy"></i>`,
+    badgeOneDesc: "SPORTS",
+    badgeTwoIcon: `<i class="fa-solid fa-fire"></i>`,
+    badgeTwoDesc: "LEAGUE",
+    name: "Epic Gaming League",
+  },
+  {
+    Image: "images/latest-games-8.png",
+    badgeOneIcon: `<i class="fa-solid fa-rocket"></i>`,
+    badgeOneDesc: "SPACE",
+    badgeTwoIcon: `<i class="fa-solid fa-globe"></i>`,
+    badgeTwoDesc: "EXPLORATION",
+    name: "Barren alien worlds",
+  },
+  {
+    Image: "images/latest-games-9.png",
+    badgeOneIcon: `<i class="fa-solid fa-skull"></i>`,
+    badgeOneDesc: "ACTION",
+    badgeTwoIcon: `<i class="fa-solid fa-dungeon"></i>`,
+    badgeTwoDesc: "FUTURISTIC",
+    name: "Cloveland Quest",
+  },
+];
+
+function viewOurGames() {
+  let gamesContainer = document.querySelector("#games .carousel-inner");
+  cartoona = ``;
+  for (const element of games) {
+    cartoona += `<div class="carousel-item">
+                        <div class="game rounded-5 position-relative">
+                            <img src="${element.Image}" class="d-block rounded-5" alt="...">
+
+                            <div class="game-info p-5 rounded-5 position-absolute top-0 start-0 w-100 h-100">
+                                <div class="position-relative d-flex flex-column justify-content-between w-100 h-100">
+                                    <div class="game-badges">
+                                        <span class="badge bg-black bg-opacity-50 fw-bold text-uppercase">${element.badgeOneIcon} ${element.badgeOneDesc}</span>
+                                        <span class="badge bg-black bg-opacity-50 fw-bold text-uppercase">${element.badgeTwoIcon} ${element.badgeTwoDesc}</span>
+                                    </div>
+                                    <h3 class="fw-bold text-lg">${element.name}</h3>
+                                </div>
+                            </div>
+                        </div>
+                    </div>`;
+  }
+  gamesContainer.innerHTML = cartoona;
+}
+viewOurGames();
+
+function viewGamesOnBtn() {
+  let gamesContainer = document.querySelector("#games .drawer-body .row");
+  cartoona = ``;
+  for (const element of games) {
+    cartoona += `
+      <div class="lg:col-4 md:col-6">
+        <div class="game rounded-5 position-relative">
+          <img src="${element.Image}" class="d-block rounded-5" alt="${element.name}">
+
+          <div class="game-info p-5 rounded-5 position-absolute top-0 start-0 w-100 h-100">
+            <div class="position-relative d-flex flex-column justify-content-between w-100 h-100">
+              <div class="game-badges">
+                <span class="badge bg-black bg-opacity-50 fw-bold text-uppercase">${element.badgeOneIcon} ${element.badgeOneDesc}</span>
+                <span class="badge bg-black bg-opacity-50 fw-bold text-uppercase">${element.badgeTwoIcon} ${element.badgeTwoDesc}</span>
+              </div>
+              <h3 class="fw-bold text-lg">${element.name}</h3>
+            </div>
+          </div>
+        </div>
+      </div>`;
+  }
+  gamesContainer.innerHTML = cartoona;
+}
+$(`button[data-bs-toggle="drawer"]`).click(function () {
+  viewGamesOnBtn();
+});

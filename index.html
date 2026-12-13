@@ -19,22 +19,99 @@
 
 <body>
 
+    <!-- header -->
     <header>
-        <div class="header-layer">
+        <div class="header-layer d-flex align-items-center justify-content-center">
             <div class="container">
-                <div class="row">
-                    <div class="col-md-6">
-                        <h1 class="fw-bold">THE ULTIMATE <span>GAMING</span> EXPERIENCE
-                        </h1>
+                <div class="row p-5">
+                    <div class="lg:col-6 d-flex align-items-center mb-5 lg-mb-0">
+                        <div>
+                            <h1 class="fw-bold">THE ULTIMATE <span>GAMING</span> EXPERIENCE</h1>
+                            <p class="mt-4 mb-5 pe-5">Join millions of gamers worldwide in the most competitive eSports
+                                tournaments. Experience
+                                next-level gaming with cutting-edge technology and endless possibilities.</p>
+                            <button class="btn main-btn text-black fs-6 me-4 mt-2">Start Gaming Now</button>
+                            <button class="btn sec-btn fs-6 mt-2">Watch Tournaments</button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-6 mt-5 lg-mt-0 m">
+                        <div class="px-1 py-5 position-relative">
+                            <div class="header-img">
+                                <img src="images/hero-img.png" alt="">
+                            </div>
+                            <div class="position-absolute bottom-0 start-0 ">
+                                <div
+                                    class="players-card border border-gray-700 rounded-4 p-5 d-flex align-items-center">
+                                    <i class="fa-solid fa-trophy d-inline fs-lg me-5"></i>
+                                    <div>
+                                        <p class="mb-1">Active Players</p>
+                                        <h3 class="fs-lg">2.5M+</h3>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
     </header>
+    <!-- </header> -->
+    <!-- -------------------------------------------------------------- -->
+    <!-- GAMES -->
+    <section id="games" class="p-5">
+        <div class="section-title text-center">
+            <p class="section-heading fw-bold">
+                <span>Our Games</span>
+            </p>
+        </div>
+        <h2 class="text-white fw-bold text-4xl text-center mt-2 ">Our Latest Games</h2>
 
+        <div class="container  py-5">
+            <div id="carouselMultiple" class="carousel slide mx-auto" data-bs-ends="wrap">
+                <div class="carousel-inner m-auto overflow-y-hidden">
+
+                </div>
+                <div class="d-flex justify-content-center align-items-center">
+                    <div>
+                        <button class="btn-icon btn-sm border border-2 border-gray-700 me-5" type="button"
+                            data-bs-target="#carouselMultiple" data-bs-slide="prev"
+                            style="--bs-carousel-control-icon-width: 1rem;">
+                            <i class="fa-solid fa-arrow-left"></i>
+                            <span class="visually-hidden">Previous</span>
+                        </button>
+                        <button class="btn-icon btn-sm border border-2 border-gray-700 me-5" type="button"
+                            data-bs-target="#carouselMultiple" data-bs-slide="next"
+                            style="--bs-carousel-control-icon-width: 1rem;">
+                            <i class="fa-solid fa-arrow-right"></i>
+                            <span class="visually-hidden">Next</span>
+                        </button>
+                    </div>
+                    <button class="btn sec-btn fs-6 mt-2 text-uppercase bg-transparent" type="button"
+                        data-bs-toggle="drawer" data-bs-target="#drawerFullscreen" aria-controls="drawerFullscreen">View
+                        All Games</button>
+                    <dialog class="drawer drawer-fullscreen" id="drawerFullscreen"
+                        aria-labelledby="drawerFullscreenLabel">
+                        <div class="drawer-header">
+                            <h5 class="drawer-title" id="drawerFullscreenLabel">All Our Games</h5>
+                            <button type="button" class="btn-close" data-bs-dismiss="drawer"
+                                aria-label="Close"></button>
+                        </div>
+                        <div class="drawer-body flex-row">
+                            <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-xl-4 g-5">
+
+                            </div>
+                        </div>
+                    </dialog>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- </GAMES> -->
+    <!-- -------------------------------------------------------------- -->
 
     <script src="js/jquery-3.8.0.min.js"></script>
-    <script src="js/bootstrap.bundle.min.js"></script>
+    <script type="module" src="js/bootstrap.bundle.min.js"></script>
     <script src="js/index.js"></script>
 </body>
 
@@ -43,8 +120,6 @@
 
 <!-- 
 1- navbar 
-2- header
-3- OUR GAMES
 4- What We Do
 5- logos section
 6- Our Team

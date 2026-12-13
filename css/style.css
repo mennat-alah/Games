@@ -5,28 +5,236 @@
 }
 
 body {
-  font-family: "Days One", sans-serif;
+  font-family: "Geist", sans-serif;
   font-weight: 400;
   font-style: normal;
 }
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Days One", sans-serif;
+}
+/* ------------------------------------------------------------------------------------- */
 
-header{
-    background-image: url(../images/hero-bg.jpg);
-    background-position: center center;
-    background-size: cover;
-    width: 100%;
-    height: 100vh;
-    background-attachment: fixed;
+/* header */
+header {
+  background-image: url(../images/hero-bg.jpg);
+  background-position: center center;
+  background-size: cover;
+  width: 100%;
+  height: 100vh;
+  background-attachment: fixed;
 }
-.header-layer{
-    background-color: rgba(0,0,0,0.85);
-    width: 100%;
-    height: 100%;
+.header-layer {
+  background-color: rgba(0, 0, 0, 0.9);
+  width: 100%;
+  height: 100%;
 }
-h1{
-    color: var(--color-light);
-    font-size: 3.75rem;;
+h1 {
+  color: var(--color-light);
+  font-size: 3.75rem;
 }
-h1 span{
-    color: #cbfe1c;
+h1 span {
+  color: #cbfe1c;
+}
+header p {
+  font-size: 1rem;
+  font-weight: 300;
+  color: #d1d5dc;
+}
+header .main-btn {
+  background-color: var(--yellow-color);
+  color: black;
+  font-weight: 600;
+  padding: 20px 40px;
+}
+.sec-btn {
+  padding: 20px 40px;
+  color: var(--yellow-color);
+  font-weight: 600;
+  border: 2px solid var(--yellow-color);
+}
+
+.header-img {
+  position: relative;
+  border: 5px solid transparent;
+  border-radius: 18px;
+  padding: 0;
+  width: 90%;
+  margin-inline: auto;
+  background:
+    linear-gradient(#0b0e13, #0b0e13) padding-box,
+    linear-gradient(120deg, #cbfe1c, #05df72) border-box;
+}
+
+.header-img img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: 12px;
+}
+header .players-card {
+  background-color: var(--color-dark);
+}
+header .players-card i {
+  color: var(--yellow-color);
+}
+header .players-card p {
+  color: oklch(70.7% 0.022 261.325);
+  font-size: 0.875rem;
+}
+/* </header> */
+/* ------------------------------------------------------------------------------------- */
+/* Games */
+.section-title {
+  margin-top: 50px;
+}
+.section-title p {
+  color: var(--yellow-color);
+  position: relative;
+}
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+}
+.section-heading::before,
+.section-heading::after {
+  content: "";
+  width: 90px;
+  height: 3px;
+}
+.section-heading::before {
+  background: linear-gradient(to right, transparent, var(--yellow-color));
+}
+
+.section-heading::after {
+  background: linear-gradient(to left, transparent, var(--yellow-color));
+}
+#games {
+  background-color: var(--color-dark);
+}
+#games #carouselMultiple {
+  --bs-carousel-items: 3;
+  --bs-carousel-items-gap: 1rem;
+}
+#games .carousel-item {
+  aspect-ratio: 4 / 3;
+  height: 30%;
+}
+#games .drawer-body .game {
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+
+#games .drawer-body {
+  overflow-x: hidden;
+  overflow-y: auto;
+}
+#games .container {
+  margin: 50px 20px;
+}
+.game {
+  background-color: tomato;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.game-info i {
+  color: var(--yellow-color);
+}
+.game-info {
+  background: linear-gradient(
+    180deg,
+    transparent 50%,
+    rgba(203, 254, 28, 1) 100%
+  );
+  border: solid 1px var(--yellow-color);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.game-info h3 {
+  color: black;
+  position: absolute;
+  bottom: -50%;
+  transition: bottom 0.3s;
+}
+.game-badges {
+  position: absolute;
+  top: -50%;
+  transition: top 0.3s;
+}
+#games button.btn-icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background-color: transparent;
+}
+#games button:hover {
+  border-color: var(--yellow-color);
+}
+#games button:hover i {
+  color: var(--yellow-color);
+}
+.game:hover .game-info {
+  opacity: 1;
+}
+.game:hover h3 {
+  bottom: 0;
+}
+.game:hover .game-badges {
+  top: 0;
+}
+/* </Games> */
+/* ------------------------------------------------------------------------------------- */
+
+/* hovers */
+/* header hovers */
+.sec-btn:hover {
+  color: black;
+  background-color: var(--yellow-color);
+}
+header .main-btn:hover {
+  background-color: color-mix(in oklab, var(--yellow-color) 80%, transparent);
+}
+/* ------------------------------------------------------------------------------------- */
+/* Responsive */
+
+@media screen and (max-width: 1024px) {
+  /* header responsive */
+  header {
+    text-align: center;
+  }
+  h1 {
+    font-size: 2rem;
+  }
+  #games .carousel-item {
+    height: 50%;
+  }
+}
+@media screen and (max-width: 960px) {
+  #games #carouselMultiple {
+    --bs-carousel-items: 2;
+  }
+  #games .carousel-item {
+    height: 70%;
+  }
+}
+@media screen and (max-width: 720px) {
+  #games #carouselMultiple {
+    --bs-carousel-items: 1;
+  }
+  #games .carousel-item {
+    height: 90%;
+  }
 }
