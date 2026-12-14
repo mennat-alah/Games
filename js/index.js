@@ -73,6 +73,22 @@ let games = [
   },
 ];
 
+let logosImages = [
+  `images/logo-1.jpg`,
+  `images/logo-2.jpg`,
+  `images/logo-3.jpg`,
+  `images/logo-4.jpg`,
+  `images/logo-5.jpg`,
+  `images/logo-6.jpg`,
+  `images/logo-7.jpg`,
+  `images/logo-8.jpg`,
+  `images/logo-9.jpg`,
+  `images/logo-10.jpg`,
+  `images/logo-11.jpg`,
+  `images/logo-12.jpg`,
+];
+
+// Games section
 function viewOurGames() {
   let gamesContainer = document.querySelector("#games .carousel-inner");
   cartoona = ``;
@@ -123,3 +139,7 @@ function viewGamesOnBtn() {
 $(`button[data-bs-toggle="drawer"]`).click(function () {
   viewGamesOnBtn();
 });
+
+
+
+
