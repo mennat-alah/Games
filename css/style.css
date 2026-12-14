@@ -309,8 +309,17 @@ header .players-card p {
     transform: translateX(calc(var(--logo) * -1));
   }
 }
-
 /* </logos> */
+/* ------------------------------------------------------------------------------------- */
+/* Our Team */
+#team h3 {
+  font-family: "Chakra Petch", sans-serif;
+  font-weight: 100;
+  color: oklch(70.7% .022 261.325);
+  font-size: 1.2rem;
+}
+
+/* </Our Team> */
 /* ------------------------------------------------------------------------------------- */
 
 /* hovers */
@@ -387,6 +396,7 @@ header .main-btn:hover {
   }
 }
 @media screen and (max-width: 576px) {
+  /* logos responsive */
   #logos .slideshow {
     --logo: 60px;
     --gap: 30px;
