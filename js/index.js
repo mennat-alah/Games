@@ -73,21 +73,7 @@ let games = [
   },
 ];
 
-let logosImages = [
-  `images/logo-1.jpg`,
-  `images/logo-2.jpg`,
-  `images/logo-3.jpg`,
-  `images/logo-4.jpg`,
-  `images/logo-5.jpg`,
-  `images/logo-6.jpg`,
-  `images/logo-7.jpg`,
-  `images/logo-8.jpg`,
-  `images/logo-9.jpg`,
-  `images/logo-10.jpg`,
-  `images/logo-11.jpg`,
-  `images/logo-12.jpg`,
-];
-
+let userContactData = {};
 // Games section
 function viewOurGames() {
   let gamesContainer = document.querySelector("#games .carousel-inner");
@@ -140,6 +126,44 @@ $(`button[data-bs-toggle="drawer"]`).click(function () {
   viewGamesOnBtn();
 });
 
+// contact section
 
+function showAlert(message) {
+  $("#alertPlaceholder").html(`
+    <div class="alert theme-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+      <p class="mb-0">${message}</p>
+      <button type="button" class="btn-close ms-auto" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+  `);
+}
 
+$("#contactBtn").click(function (e) {
+  e.preventDefault();
 
+  let fname = $("#fnameInput").val().trim();
+  let lname = $("#lnameInput").val().trim();
+  let email = $("#emiilInput").val().trim();
+  let message = $("#messageInput").val().trim();
+  let subscribe = $("#subscrib").is(":checked");
+  let subjectRole = $("#contact .menu-item.selected").data("subject");
+
+  if (fname && lname && email && message) {
+    $("#alertPlaceholder").empty();
+    userContactData = {
+      firstName: fname,
+      lastName: lname,
+      email: email,
+      subject: subjectRole,
+      mess: message,
+      isSubscribe: subscribe,
+    };
+    console.log(userContactData);
+    $(".ContactSuccess").show();
+
+    const timerId = setTimeout(function () {
+      $(".ContactSuccess").toggle();
+    }, 2000);
+  } else {
+    showAlert("Please enter all info on form to contact us");
+  }
+});

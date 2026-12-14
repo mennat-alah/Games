@@ -18,6 +18,23 @@ h5,
 h6 {
   font-family: "Days One", sans-serif;
 }
+.w-80 {
+  max-width: 85%;
+}
+.ContactSuccess {
+  position: fixed;
+  top: 0;
+  margin: auto;
+  display: none;
+  left: 50%;
+  transform: translateX(-50%);
+}
+.ContactSuccess .alert {
+  background-color: var(--yellow-color);
+}
+.ContactSuccess p {
+  color: black;
+}
 /* ------------------------------------------------------------------------------------- */
 
 /* header */
@@ -46,7 +63,7 @@ header p {
   font-weight: 300;
   color: #d1d5dc;
 }
-header .main-btn {
+.main-btn {
   background-color: var(--yellow-color);
   color: black;
   font-weight: 600;
@@ -240,8 +257,8 @@ header .players-card p {
     bottom 0.3s,
     right 0.3s;
 }
-#whatWeDo .container {
-  margin: 70px auto 30px;
+.container {
+  margin-top: 70px;
 }
 .what-item img {
   object-fit: cover;
@@ -312,23 +329,198 @@ header .players-card p {
 /* </logos> */
 /* ------------------------------------------------------------------------------------- */
 /* Our Team */
-#team h3 {
+#team h3,
+#contact h3 {
   font-family: "Chakra Petch", sans-serif;
   font-weight: 100;
-  color: oklch(70.7% .022 261.325);
+  color: oklch(70.7% 0.022 261.325);
   font-size: 1.2rem;
 }
-
+#team h5 {
+  font-family: "Chakra Petch", sans-serif;
+  color: var(--yellow-color);
+  font-weight: 100 !important;
+  width: 90%;
+}
+#team h4 {
+  width: 90%;
+}
+#team small {
+  font-family: "Chakra Petch", sans-serif;
+  color: oklch(70.7% 0.022 261.325);
+}
+.team-member {
+  overflow: hidden;
+}
+.team-member-info {
+  background-color: rgba(0, 0, 0, 0.2);
+}
+.team-anti-gray {
+  top: 0;
+  height: 100%;
+  backdrop-filter: grayscale(100%);
+  -webkit-backdrop-filter: grayscale(100%);
+  transition: height 0.5s ease;
+}
+.team-member .category {
+  transform: rotate(90deg);
+  position: absolute;
+  bottom: 20%;
+  right: 5px;
+  color: var(--yellow-color);
+}
 /* </Our Team> */
 /* ------------------------------------------------------------------------------------- */
+/* contact us */
+#contact {
+  background-color: oklch(21% 0.034 264.665);
+}
+.info-item,
+.form-field,
+.join-card {
+  padding: 2rem 1.5rem;
+  background-color: oklch(27.8% 0.033 256.848);
+  max-width: 90%;
+}
+.contact-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--yellow-color);
+  color: black;
+  font-size: 1.2rem;
+  margin-right: 50px;
+}
+.info-item h4 {
+  font-weight: 700;
+  color: white;
+}
+.info-item h5 {
+  font-family: "Chakra Petch", sans-serif;
+  color: oklch(70.7% 0.022 261.325);
+  font-weight: 100 !important;
+}
 
+#contact input,
+#contact .combobox-toggle,
+#contact textarea {
+  background-color: oklch(37.3% 0.034 259.733);
+  border: 1px solid oklch(44.6% 0.03 256.802);
+}
+#contact label {
+  color: oklch(87.2% 0.01 258.338);
+}
+#messageInput {
+  height: 100px;
+}
+#contact button {
+  padding: 10px 20px;
+}
+#contact .form-control:focus,
+#contact .combobox-toggle:focus,
+#contact .combobox-toggle[aria-expanded="true"],
+#contact textarea:focus {
+  border-color: var(--yellow-color) !important;
+  outline: 0 !important;
+  box-shadow: none !important; /* removes the primary ring */
+  box-shadow: 0 0 0 0.2rem
+    color-mix(in oklab, var(--yellow-color) 30%, transparent) !important;
+}
+#contact .dash {
+  background-color: oklch(44.6% 0.03 256.802);
+  width: 95%;
+  height: 1px;
+  margin: 20px auto;
+}
+#contact .main-info p {
+  font-family: "Chakra Petch", sans-serif;
+  color: oklch(70.7% 0.022 261.325);
+}
+#contact .main-info h6 {
+  font-family: "Chakra Petch", sans-serif;
+  color: var(--yellow-color);
+}
+.join-card {
+  background: linear-gradient(
+    90deg,
+    rgba(203, 254, 28, 1) 50%,
+    rgba(5, 223, 114, 1) 100%
+  );
+}
+.join-card h6 {
+  color: black;
+}
+.join-card p {
+  font-family: "Chakra Petch", sans-serif;
+  color: black;
+}
+.join-icon {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: black;
+  transition: background-color 0.3s;
+}
+.join-icon i {
+  color: var(--yellow-color);
+  font-size: 1.5rem;
+}
+
+/* </contact us > */
+/* ------------------------------------------------------------------------------------- */
+/* footer */
+footer .web-name {
+  color: var(--yellow-color);
+}
+footer h3 {
+  color: white;
+}
+footer p {
+  color: oklch(70.7% 0.022 261.325);
+  width: 90%;
+}
+footer p span {
+  font-family: "Chakra Petch", sans-serif;
+}
+footer a {
+  color: oklch(70.7% 0.022 261.325);
+  transition: color 0.3s;
+}
+footer i{
+  color: oklch(70.7% 0.022 261.325);
+  transition: color 0.3s;
+}
+footer i:hover{
+    color: var(--yellow-color);
+
+}
+footer a:hover {
+  color: var(--yellow-color);
+}
+footer ul li {
+  font-family: "Chakra Petch", sans-serif;
+  color: oklch(70.7% 0.022 261.325);
+  margin-top: 10px;
+}
+footer ul li:hover {
+  color: var(--yellow-color);
+}
+footer .dash {
+  background-color: oklch(44.6% 0.03 256.802);
+  width: 90%;
+  height: 1px;
+  opacity: 0.5;
+  margin: 20px auto;
+}
+/* </footer> */
+/* ------------------------------------------------------------------------------------- */
 /* hovers */
 /* header hovers */
 .sec-btn:hover {
   color: black;
   background-color: var(--yellow-color);
 }
-header .main-btn:hover {
+.main-btn:hover {
   background-color: color-mix(in oklab, var(--yellow-color) 80%, transparent);
 }
 /* games hover */
@@ -361,6 +553,14 @@ header .main-btn:hover {
 .what-item:hover {
   border-color: var(--yellow-color);
 }
+/* team hover */
+.team-member:hover .team-anti-gray {
+  height: 0;
+}
+/* contact us hover */
+.join-icon:hover {
+  background-color: rgba(0, 0, 0, 0.7);
+}
 /* ------------------------------------------------------------------------------------- */
 /* Responsive */
 
@@ -385,6 +585,15 @@ header .main-btn:hover {
   #games .carousel-item {
     height: 70%;
   }
+  .w-80 {
+    width: 90%;
+  }
+  /* contact us responsive */
+  .info-item,
+  .form-field,
+  .join-card {
+    max-width: 100%;
+  }
 }
 @media screen and (max-width: 720px) {
   /* games responsive */
@@ -393,6 +602,9 @@ header .main-btn:hover {
   }
   #games .carousel-item {
     height: 90%;
+  }
+  .w-80 {
+    width: 100%;
   }
 }
 @media screen and (max-width: 576px) {
