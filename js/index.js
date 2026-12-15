@@ -74,6 +74,36 @@ let games = [
 ];
 
 let userContactData = {};
+
+// start show the website when it is ready
+$(document).ready(function () {
+  $(".loader").fadeOut(1000, function () {
+    $(".loading-screen").fadeOut(1000, function () {
+      $("#loading").remove();
+      $("body").css("overflow", "auto"); // allow scrolling again
+      console.log("page ready");
+    });
+  });
+});
+
+// change navbar link while scrolling
+$(window).on("scroll", function () {
+  const navHeight = $("nav").outerHeight();
+  const scrollPos = $(window).scrollTop() + navHeight + 1;
+
+  $("#home, #games, #whatWeDo, #team, #contact").each(function () {
+    const top = $(this).offset().top;
+    const bottom = top + $(this).outerHeight();
+    const id = $(this).attr("id");
+
+    if (scrollPos >= top && scrollPos < bottom) {
+      $("a.nav-link[href='#" + id + "']").css("color", "#cbfe1c");
+    } else {
+      $("a.nav-link[href='#" + id + "']").css("color", "#fff");
+    }
+  });
+});
+
 // Games section
 function viewOurGames() {
   let gamesContainer = document.querySelector("#games .carousel-inner");
@@ -158,12 +188,19 @@ $("#contactBtn").click(function (e) {
       isSubscribe: subscribe,
     };
     console.log(userContactData);
-    $(".ContactSuccess").show();
+    $(".ContactSuccess").fadeIn(500);
 
     const timerId = setTimeout(function () {
-      $(".ContactSuccess").toggle();
+      $(".ContactSuccess").fadeOut(500);
     }, 2000);
   } else {
     showAlert("Please enter all info on form to contact us");
   }
+});
+
+// nice scroller
+$("nav a[href^='#']").click(function (e) {
+  let sectionLink = $(e.target).attr("href");
+  let sectionOffset = $(sectionLink).offset().top - $("nav").outerHeight();
+  $("body,html").animate({ scrollTop: sectionOffset }, 1000, "linear");
 });

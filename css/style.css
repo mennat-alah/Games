@@ -9,6 +9,7 @@ body {
   font-weight: 400;
   font-style: normal;
   background-color: var(--color-dark);
+  overflow: hidden;
 }
 h1,
 h2,
@@ -23,7 +24,7 @@ h6 {
 }
 .ContactSuccess {
   position: fixed;
-  top: 0;
+  top: 25%;
   margin: auto;
   display: none;
   left: 50%;
@@ -35,6 +36,87 @@ h6 {
 .ContactSuccess p {
   color: black;
 }
+/* ------------------------------------------------------------------------------------- */
+/* loading screen */
+.loading-screen {
+  background-color: var(--color-dark);
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 9999999;
+}
+
+.loader {
+  --color-1: #fff;
+  --color-2: #cbfe1c;
+  --size: 1px;
+
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
+  border-radius: 50%;
+  display: inline-block;
+  border-top: calc(4 * var(--size)) solid var(--color-1);
+  border-right: calc(4 * var(--size)) solid transparent;
+  box-sizing: border-box;
+  animation: rotation 1s linear infinite;
+}
+.loader::after {
+  content: "";
+  box-sizing: border-box;
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(48 * var(--size));
+  height: calc(48 * var(--size));
+  border-radius: 50%;
+  border-left: calc(4 * var(--size)) solid var(--color-2);
+  border-bottom: calc(4 * var(--size)) solid transparent;
+  animation: rotation 0.5s linear infinite reverse;
+}
+@keyframes rotation {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* </loading screen> */
+/* ------------------------------------------------------------------------------------- */
+/* navbar */
+nav {
+  border-bottom: 1px solid oklch(44.6% 0.03 256.802);
+}
+nav .container {
+  margin-top: 0;
+}
+nav .navbar-brand {
+  color: var(--yellow-color);
+}
+nav .navbar-brand i {
+  color: var(--yellow-color);
+}
+nav .nav-link {
+  font-family: "Chakra Petch", sans-serif;
+  transition: color 0.3s;
+  font-weight: 300;
+}
+nav .main-btn {
+  padding: 10px 20px;
+}
+nav .navbar-text i {
+  font-size: 1.2rem;
+  transition: color 0.3s;
+}
+.nav-link {
+  color: white;
+}
+
+
+/* </navbar> */
 /* ------------------------------------------------------------------------------------- */
 
 /* header */
@@ -269,16 +351,18 @@ header .players-card p {
 /* logos */
 
 .logos-spiller {
+  position: relative;
+  z-index: 2;
   width: 50%;
+  margin-top: 50px;
   height: 3px;
-  background: #0b0e13;
   background: linear-gradient(
     90deg,
     rgba(11, 14, 19, 1) 0%,
     rgba(203, 254, 28, 1) 50%,
     rgba(11, 14, 19, 1) 100%
   );
-  box-shadow: var(--yellow-color) 0px 0px 10px 0px;
+  box-shadow: 0 0 25px 5px var(--yellow-color);
 }
 #logos {
   background: #cbfe1c;
@@ -465,11 +549,14 @@ header .players-card p {
   color: var(--yellow-color);
   font-size: 1.5rem;
 }
-
+ContactSuccess
 /* </contact us > */
 /* ------------------------------------------------------------------------------------- */
 /* footer */
 footer .web-name {
+  color: var(--yellow-color);
+}
+footer .web-name i {
   color: var(--yellow-color);
 }
 footer h3 {
@@ -486,25 +573,17 @@ footer a {
   color: oklch(70.7% 0.022 261.325);
   transition: color 0.3s;
 }
-footer i{
+footer i {
   color: oklch(70.7% 0.022 261.325);
   transition: color 0.3s;
 }
-footer i:hover{
-    color: var(--yellow-color);
 
-}
-footer a:hover {
-  color: var(--yellow-color);
-}
 footer ul li {
   font-family: "Chakra Petch", sans-serif;
   color: oklch(70.7% 0.022 261.325);
   margin-top: 10px;
 }
-footer ul li:hover {
-  color: var(--yellow-color);
-}
+
 footer .dash {
   background-color: oklch(44.6% 0.03 256.802);
   width: 90%;
@@ -515,6 +594,13 @@ footer .dash {
 /* </footer> */
 /* ------------------------------------------------------------------------------------- */
 /* hovers */
+/* nav hover  */
+nav .nav-link:hover {
+  color: var(--yellow-color);
+}
+nav .navbar-text i:hover {
+  color: var(--yellow-color);
+}
 /* header hovers */
 .sec-btn:hover {
   color: black;
@@ -560,6 +646,16 @@ footer .dash {
 /* contact us hover */
 .join-icon:hover {
   background-color: rgba(0, 0, 0, 0.7);
+}
+/* footer hover */
+footer ul li:hover {
+  color: var(--yellow-color);
+}
+footer i:hover {
+  color: var(--yellow-color);
+}
+footer a:hover {
+  color: var(--yellow-color);
 }
 /* ------------------------------------------------------------------------------------- */
 /* Responsive */
