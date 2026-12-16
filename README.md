@@ -49,9 +49,6 @@ GameArena/
     ├── hero-img.png
     └── ...
 ```
-
-*The structure above is illustrative; adjust filenames and folders to match the actual repository.*
-
 ## 🚀 What I Practiced
 
 - Building responsive interfaces with Bootstrap utilities and CSS.
