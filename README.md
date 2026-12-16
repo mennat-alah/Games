@@ -43,6 +43,8 @@ GameArena/
 │   ├── all.min.css
 │   └── style.css
 ├── js/
+│   ├── bootstrap.bundle.min.js
+│   ├── jquery-3.8.0.min.js
 │   └── index.js
 └── images/
     ├── hero-bg.jpg
